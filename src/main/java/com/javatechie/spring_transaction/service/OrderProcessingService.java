@@ -44,10 +44,12 @@ public class OrderProcessingService {
     * SUPPORTS: Supports if there is any active transaction, if not execute without transaction
     * NESTED: Execute within a nested transaction ,allowing nested transaction to rollback independently
     * if there is any exception without impacting outer transaction
+    *
+    *
     * */
-
+    // isolation: controls the visibility of changes made by one transaction to other transaction
     // Outer transaction
-    @Transactional(propagation = Propagation.REQUIRED)
+    @Transactional(propagation = Propagation.REQUIRED, isolation = Isolation.DEFAULT)
     public Order placeAnOrder(Order order) {
        // get product inventory
         Product product = inventoryHandler.getProduct(order.getProductId());
