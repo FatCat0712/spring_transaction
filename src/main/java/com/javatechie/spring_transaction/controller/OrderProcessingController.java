@@ -1,10 +1,7 @@
 package com.javatechie.spring_transaction.controller;
 
 import com.javatechie.spring_transaction.entity.Order;
-import com.javatechie.spring_transaction.service.OrderProcessingService;
-import com.javatechie.spring_transaction.service.ReadCommittedDemo;
-import com.javatechie.spring_transaction.service.ReadUncommittedDemo;
-import com.javatechie.spring_transaction.service.RepeatableReadDemo;
+import com.javatechie.spring_transaction.service.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,17 +12,20 @@ public class OrderProcessingController {
     private final ReadUncommittedDemo readUncommittedDemo;
     private final ReadCommittedDemo readCommittedDemo;
     private final RepeatableReadDemo repeatableReadDemo;
+    private final SerializableDemo serializableDemo;
 
     public OrderProcessingController(
             OrderProcessingService orderProcessingService,
             ReadUncommittedDemo readUncommittedDemo,
             ReadCommittedDemo readCommittedDemo,
-            RepeatableReadDemo repeatableReadDemo
+            RepeatableReadDemo repeatableReadDemo,
+            SerializableDemo serializableDemo
     ) {
         this.orderProcessingService = orderProcessingService;
         this.readUncommittedDemo = readUncommittedDemo;
         this.readCommittedDemo = readCommittedDemo;
         this.repeatableReadDemo = repeatableReadDemo;
+        this.serializableDemo = serializableDemo;
     }
 
     /**
@@ -42,7 +42,8 @@ public class OrderProcessingController {
     public String testIsolation() throws InterruptedException {
 //        readUncommittedDemo.testReadUncommitted(1);
 //        readUncommittedDemo.testReadUncommitted(1);
-        repeatableReadDemo.demonstrateRepeatableRead(1);
+//        repeatableReadDemo.demonstrateRepeatableRead(1);
+        serializableDemo.testSerializableIsolation(1);
         return "success";
     }
 }
