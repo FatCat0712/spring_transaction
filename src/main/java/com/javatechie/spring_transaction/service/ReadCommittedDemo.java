@@ -1,0 +1,46 @@
+package com.javatechie.spring_transaction.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+@Component
+public class ReadCommittedDemo {
+
+    @Autowired
+    private ProductService productService;
+
+    public void testReadUncommitted(int id) throws InterruptedException {
+        // 50 -> 5
+        // Start transaction A (Thread 1) to update the stock but not commit then roll back
+        Thread threadA = new Thread(() -> {
+            try {
+                productService.updateStock(id, 5); // change stock to 5
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        });
+
+        // Start transaction B (Thread 2) to read the stock
+        // 50
+        Thread threadB = new Thread(() -> {
+            try {
+                Thread.sleep(2000); // Wait a moment to ensure Thread A starts and holds the transaction
+                int stock = productService.checkStock(id);
+                System.out.println("Stock read by Transaction B: " + stock);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+        });
+
+        // Start the threads
+        threadA.start();
+        threadB.start();
+
+        // Wait for the threads to complete
+        threadA.join();
+        threadB.join();
+    }
+
+
+
+}

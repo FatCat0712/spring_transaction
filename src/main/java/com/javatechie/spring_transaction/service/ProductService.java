@@ -24,7 +24,7 @@ public class ProductService {
     private EntityManager entityManager;
 
     // Transaction A
-    @Transactional(isolation = Isolation.READ_UNCOMMITTED)
+    @Transactional(isolation = Isolation.READ_COMMITTED)
     public void updateStock(int productId, int stock) throws InterruptedException {
         // Retrieve the product and update its stock
         Product product = inventoryRepository.findById(productId)
@@ -37,13 +37,13 @@ public class ProductService {
         // Simulate a long-running transaction (does not commit yet)
         System.out.println("Transaction A: Stock updated to " + stock);
         Thread.sleep(5000);
-        System.out.println("Transaction A: Rolling back the update");
-        TransactionAspectSupport.currentTransactionStatus().setRollbackOnly(); // explicit rollback
+//        System.out.println("Transaction A: Rolling back the update");
+//        TransactionAspectSupport.currentTransactionStatus().setRollbackOnly(); // explicit rollback
 //        System.out.println("Transaction A: Committed the update");
     }
 
     // Transaction B : Read stock
-    @Transactional(isolation = Isolation.READ_UNCOMMITTED)
+    @Transactional(isolation = Isolation.READ_COMMITTED)
     public int checkStock(int productId) {
         // Retrieve the product and read its stock (potentially dirty read)
         Product product = inventoryRepository.findById(productId)
